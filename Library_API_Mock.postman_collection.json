@@ -1,0 +1,269 @@
+{
+  "info": {
+    "name": "Library_API_Mock",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get all books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{mockUrl}}/books",
+          "host": [
+            "{{mockUrl}}"
+          ],
+          "path": [
+            "books"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{mockUrl}}/books",
+              "host": [
+                "{{mockUrl}}"
+              ],
+              "path": [
+                "books"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Lap trinh Java co ban\",\n    \"author\": \"Nguyen Van A\",\n    \"year\": 2022,\n    \"available\": true\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Co so du lieu\",\n    \"author\": \"Tran Thi B\",\n    \"year\": 2021,\n    \"available\": false\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Get book by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{mockUrl}}/books/1",
+          "host": [
+            "{{mockUrl}}"
+          ],
+          "path": [
+            "books",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 1,\n  \"title\": \"Lap trinh Java co ban\",\n  \"author\": \"Nguyen Van A\",\n  \"year\": 2022,\n  \"available\": true\n}"
+        }
+      ]
+    },
+    {
+      "name": "Create book",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Nhap mon Spring Boot\",\n  \"author\": \"Pham Van D\",\n  \"year\": 2024,\n  \"available\": true\n}"
+        },
+        "url": {
+          "raw": "{{mockUrl}}/books",
+          "host": [
+            "{{mockUrl}}"
+          ],
+          "path": [
+            "books"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Location",
+              "value": "/books/4"
+            }
+          ],
+          "body": "{\n  \"id\": 4,\n  \"title\": \"Nhap mon Spring Boot\",\n  \"author\": \"Pham Van D\",\n  \"year\": 2024,\n  \"available\": true\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update book",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Lap trinh Java nang cao\",\n  \"author\": \"Nguyen Van A\",\n  \"year\": 2025,\n  \"available\": false\n}"
+        },
+        "url": {
+          "raw": "{{mockUrl}}/books/1",
+          "host": [
+            "{{mockUrl}}"
+          ],
+          "path": [
+            "books",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 1,\n  \"title\": \"Lap trinh Java nang cao\",\n  \"author\": \"Nguyen Van A\",\n  \"year\": 2025,\n  \"available\": false\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete book",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{mockUrl}}/books/1",
+          "host": [
+            "{{mockUrl}}"
+          ],
+          "path": [
+            "books",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "204 No Content",
+          "status": "No Content",
+          "code": 204,
+          "header": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "Search books by author",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{mockUrl}}/books?author=Nguyen%20Van%20A",
+          "host": [
+            "{{mockUrl}}"
+          ],
+          "path": [
+            "books"
+          ],
+          "query": [
+            {
+              "key": "author",
+              "value": "Nguyen Van A"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Lap trinh Java co ban\",\n    \"author\": \"Nguyen Van A\",\n    \"year\": 2022,\n    \"available\": true\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Search books by author - no result",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{mockUrl}}/books?author=KhongTonTai",
+          "host": [
+            "{{mockUrl}}"
+          ],
+          "path": [
+            "books"
+          ],
+          "query": [
+            {
+              "key": "author",
+              "value": "KhongTonTai"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Empty Result",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[]"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "mockUrl",
+      "value": "https://your-mock-server.mock.pstmn.io"
+    }
+  ]
+}
